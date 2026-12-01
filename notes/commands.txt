@@ -1,0 +1,26 @@
+python --version
+# ตรวจเวอร์ชัน Python ที่ติดตั้ง
+
+git --version
+# ตรวจเวอร์ชัน Git ที่ติดตั้ง
+
+mkdir notes data
+# สร้างโฟลเดอร์สำหรับบันทึกคำสั่งและข้อมูล
+
+New-Item data/.gitkeep
+# เพิ่มไฟล์ตาม handout เพื่อให้ Git เก็บโฟลเดอร์ data ที่ยังว่าง
+
+python main.py
+# รันโปรแกรม Python และตรวจข้อความ Hello FYP
+
+git status
+# ดูไฟล์ที่ Git ยังไม่ได้บันทึก
+
+git add .
+# เลือกไฟล์ Lab 1 สำหรับ commit
+
+git commit -m "lab01: setup project structure"
+# บันทึก snapshot ของงาน Lab 1
+
+git push
+# ส่ง commit ไปยัง GitHub
