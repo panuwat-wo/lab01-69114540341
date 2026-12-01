@@ -1,26 +1,35 @@
 python --version
-# ตรวจเวอร์ชัน Python ที่ติดตั้ง
+# ตรวจเวอร์ชัน Python ที่ติดตั้งจริง
 
 git --version
-# ตรวจเวอร์ชัน Git ที่ติดตั้ง
+# ตรวจเวอร์ชัน Git ที่ติดตั้งจริง
 
-mkdir notes data
-# สร้างโฟลเดอร์สำหรับบันทึกคำสั่งและข้อมูล
+git config --global user.name
+# ตรวจชื่อผู้ทำ commit ที่ตั้งไว้
 
-New-Item data/.gitkeep
-# เพิ่มไฟล์ตาม handout เพื่อให้ Git เก็บโฟลเดอร์ data ที่ยังว่าง
+git config --global user.email
+# ตรวจอีเมลผู้ทำ commit ที่ตั้งไว้
+
+New-Item -ItemType Directory -Force notes,data
+# สร้างโฟลเดอร์ notes และ data ด้วย PowerShell
+
+New-Item -ItemType File -Force data/.gitkeep
+# เพิ่มไฟล์ตาม Lab 1 handout เพื่อให้ Git ติดตามโฟลเดอร์ data
 
 python main.py
-# รันโปรแกรม Python และตรวจข้อความ Hello FYP
+# รันโปรแกรมและตรวจผลลัพธ์ Hello FYP
 
 git status
-# ดูไฟล์ที่ Git ยังไม่ได้บันทึก
+# ตรวจไฟล์ที่ Git ยังไม่ได้บันทึก
 
-git add .
-# เลือกไฟล์ Lab 1 สำหรับ commit
+git add data/.gitkeep main.py notes/commands.txt
+# เลือกไฟล์ Lab 1 เข้า staging area
+
+git diff --cached
+# ตรวจสิ่งที่จะถูกบันทึกก่อน commit
 
 git commit -m "lab01: setup project structure"
-# บันทึก snapshot ของงาน Lab 1
+# บันทึกไฟล์ Lab 1 เป็น commit
 
 git push
 # ส่ง commit ไปยัง GitHub
